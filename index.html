@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Bioética Médica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .alternative-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .feedback {
+            display: none;
+            border-left-width: 4px;
+            padding-left: 1rem;
+            margin-top: 0.75rem;
+        }
+        .feedback-correct {
+            border-color: #22c55e; /* green-500 */
+        }
+        .feedback-incorrect {
+            border-color: #ef4444; /* red-500 */
+        }
+        .btn-correct {
+            background-color: #22c55e !important;
+            color: white !important;
+            border-color: #16a34a !important;
+        }
+        .btn-incorrect {
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Quiz Interativo: Bioética Médica</h1>
+            <p class="text-gray-600 mt-1">Recusa Terapêutica e Objeção de Consciência</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <div id="quiz-container" class="space-y-12">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2024 - Ferramenta de Estudo em Bioética. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const quizData = [
+            {
+                blockTitle: "Bloco I: Recusa Terapêutica",
+                questions: [
+                    {
+                        question: "Um paciente de 55 anos, engenheiro, lúcido e orientado, diagnosticado com doença arterial coronariana grave, recebe indicação de revascularização miocárdica de urgência. Após extensa conversa com a equipe médica sobre os riscos da não realização do procedimento (morte súbita, infarto agudo do miocárdio) e os riscos cirúrgicos, ele recusa o tratamento, afirmando que \"prefere viver o tempo que lhe resta sem uma cirurgia de grande porte\". A família pressiona a equipe para realizar a cirurgia contra a vontade do paciente. Qual a conduta eticamente correta?",
+                        alternatives: [
+                            { text: "Realizar o procedimento cirúrgico com base no princípio da beneficência e na iminência de risco de morte, desconsiderando a recusa por considerá-la um ato de julgamento prejudicado pelo medo.", isCorrect: false, feedback: "Incorreto. Embora a beneficência seja um princípio importante, a autonomia do paciente capaz e informado prevalece. Considerar a decisão como 'julgamento prejudicado pelo medo' é uma forma de paternalismo que desrespeita o direito do paciente de decidir sobre seu próprio corpo." },
+                            { text: "Acatar a decisão da família, que neste caso atua como protetora do bem maior (a vida), e iniciar os preparativos para a cirurgia.", isCorrect: false, feedback: "Incorreto. A família não pode sobrepor sua vontade à de um paciente adulto, lúcido e capaz. A decisão sobre o próprio tratamento é um direito personalíssimo." },
+                            { text: "Respeitar a autonomia do paciente, documentar de forma detalhada a recusa em prontuário, preferencialmente com termo assinado ou gravação, e oferecer cuidados paliativos e tratamento clínico para os sintomas, mantendo o acompanhamento.", isCorrect: true, feedback: "Correto. Esta é a conduta ética e legalmente adequada. A autonomia de um paciente plenamente capaz e informado deve ser respeitada. O dever do médico continua, mas focado em cuidados paliativos e alívio do sofrimento, sem abandonar o paciente." },
+                            { text: "Transferir o paciente para outra instituição para que uma nova equipe tente convencê-lo, eximindo-se da responsabilidade da decisão.", isCorrect: false, feedback: "Incorreto. Transferir o paciente com o objetivo de quebrar sua resistência é uma forma de coação. A responsabilidade do médico é cuidar do paciente, respeitando suas decisões, e não se eximir do caso por discordar delas." }
+                        ]
+                    },
+                    {
+                        question: "Uma paciente de 30 anos, diagnosticada com tuberculose multirresistente, em fase de contágio ativo, recusa-se a iniciar o tratamento específico e a aderir às medidas de isolamento respiratório, alegando que o tratamento é longo e debilitante. A recusa da paciente:",
+                        alternatives: [
+                            { text: "Deve ser integralmente respeitada, pois se trata de uma paciente maior e capaz, e a autonomia é soberana.", isCorrect: false, feedback: "Incorreto. A autonomia não é um princípio absoluto. Ela encontra limites quando o seu exercício causa dano direto a terceiros, como neste caso de uma doença infecciosa grave com risco para a saúde pública." },
+                            { text: "Pode ser legalmente contestada e a intervenção (tratamento e isolamento) pode ser compulsória, pois a recusa impõe um risco objetivo e grave a terceiros e à saúde pública.", isCorrect: true, feedback: "Correto. O direito à recusa terapêutica é mitigado quando há um risco concreto e significativo para a coletividade. A proteção da saúde pública prevalece sobre a autonomia individual nesta situação específica, permitindo medidas compulsórias." },
+                            { text: "Deve ser aceita, desde que ela assine um termo de responsabilidade civil e penal por eventuais contaminações que venha a causar.", isCorrect: false, feedback: "Incorreto. Um termo de responsabilidade não elimina o risco à saúde pública nem exime o sistema de saúde de sua responsabilidade de proteger a coletividade. A medida principal deve ser a prevenção do contágio." },
+                            { text: "Configura uma situação em que o médico deve acionar o conselho tutelar para intervir, mesmo a paciente sendo maior de idade.", isCorrect: false, feedback: "Incorreto. O Conselho Tutelar é um órgão de proteção dos direitos de crianças e adolescentes. Não tem competência para intervir em decisões de adultos." }
+                        ]
+                    },
+                    {
+                        question: "Um paciente de 17 anos, testemunha de Jeová, chega ao pronto-socorro vítima de um acidente de moto, com quadro de choque hipovolêmico e indicação de transfusão de sangue de emergência. Seus pais, presentes e convictos na mesma fé, recusam a transfusão em nome do filho. O paciente, embora sonolento, concorda com os pais. Neste cenário complexo, o médico deve:",
+                        alternatives: [
+                            { text: "Respeitar a decisão dos pais e do menor, pois ambos expressaram a mesma vontade, e buscar alternativas terapêuticas, mesmo que menos eficazes.", isCorrect: false, feedback: "Incorreto. Embora a vontade de menores deva ser considerada, a recusa a um tratamento vital em situação de emergência não é aceita pela ética médica e pela legislação brasileira, que visa proteger a vida do menor de idade." },
+                            { text: "Realizar a transfusão de sangue, pois, em se tratando de um menor de idade em situação de risco iminente de morte, a recusa terapêutica, mesmo com o consentimento dos pais, não é eticamente aceita, e a vida prevalece.", isCorrect: true, feedback: "Correto. Perante um risco iminente de morte de um menor de idade, o dever do médico é salvar a vida. A autonomia dos pais ou a concordância do menor não se sobrepõem ao direito à vida nesta situação específica. A conduta médica é amparada pela lei e pela ética." },
+                            { text: "Solicitar uma autorização judicial de urgência, aguardando a decisão da justiça para agir, mesmo que a demora agrave o quadro clínico.", isCorrect: false, feedback: "Incorreto. Em uma emergência com risco iminente de morte, não há tempo para trâmites judiciais. A demora poderia ser fatal e caracterizaria omissão de socorro. O médico deve agir imediatamente." },
+                            { text: "Explicar aos pais que a recusa configura omissão de socorro por parte deles e acionar a polícia para que eles autorizem o procedimento.", isCorrect: false, feedback: "Incorreto. Embora a recusa possa ter implicações legais para os pais, a responsabilidade do médico é agir para salvar a vida do paciente, e não entrar em confronto ou coação com a família no momento da emergência." }
+                        ]
+                    },
+                     {
+                        question: "Um paciente idoso em fase terminal de uma doença neurodegenerativa, em cuidados paliativos exclusivos, desenvolve uma pneumonia. Ele está lúcido, capaz, mas com comunicação verbal limitada, utilizando um piscar de olhos para \"sim\" e \"não\". Previamente, ele havia registrado em suas diretivas antecipadas de vontade (DAV) que não desejava ser submetido a \"medidas invasivas para prolongamento da vida\". Questionado sobre o uso de ventilação mecânica, ele claramente sinaliza \"não\". A conduta adequada é:",
+                        alternatives: [
+                            { text: "Ignorar a comunicação do paciente e as DAV, pois a ventilação mecânica é um suporte de vida padrão para insuficiência respiratória.", isCorrect: false, feedback: "Incorreto. Ignorar uma comunicação clara de um paciente lúcido e suas diretivas antecipadas de vontade é uma violação grave de sua autonomia e dignidade. A medicina não deve ser imposta, especialmente em fim de vida." },
+                            { text: "Respeitar a recusa do paciente, expressa de forma inequívoca e consistente com suas DAV, registrar o fato detalhadamente em prontuário e manter o tratamento com medidas de conforto, incluindo antibioticoterapia se for para alívio de sintomas.", isCorrect: true, feedback: "Correto. Esta conduta respeita plenamente a autonomia do paciente, suas diretivas prévias e seu estado clínico. O foco em cuidados paliativos é evitar a obstinação terapêutica (distanásia) e promover o conforto e a dignidade até o fim." },
+                            { text: "Discutir o caso apenas com a família e permitir que eles decidam, uma vez que a comunicação do paciente é não-verbal.", isCorrect: false, feedback: "Incorreto. A família não deve decidir por um paciente que ainda é capaz de expressar sua vontade, mesmo que de forma não-verbal. A decisão do paciente é soberana." },
+                            { text: "Considerar a recusa inválida por se tratar de um paciente em estado de vulnerabilidade extrema, configurando abuso de direito.", isCorrect: false, feedback: "Incorreto. A vulnerabilidade não anula a capacidade de decisão. A recusa a um tratamento invasivo em fim de vida não é um abuso de direito, mas sim o exercício do direito à autodeterminação." }
+                        ]
+                    },
+                    {
+                        question: "Em qual das seguintes situações a recusa terapêutica de um paciente plenamente capaz e informado NÃO deve ser aceita pelo médico?",
+                        alternatives: [
+                            { text: "Paciente de 40 anos que recusa quimioterapia para um câncer metastático, optando por cuidados paliativos exclusivos.", isCorrect: false, feedback: "Incorreto. Esta é uma situação clássica onde a recusa deve ser aceita. O paciente capaz tem o direito de recusar tratamentos oncológicos e optar por cuidados focados na qualidade de vida." },
+                            { text: "Paciente de 62 anos que se recusa a realizar diálise crônica, compreendendo que a consequência é a morte em curto prazo.", isCorrect: false, feedback: "Incorreto. A recusa a tratamentos de suporte à vida, como a diálise, é um direito do paciente capaz, desde que devidamente informado sobre as consequências." },
+                            { text: "Paciente de 25 anos com apendicite aguda que, em risco iminente de morte por sepse, recusa a cirurgia de emergência de forma clara e consciente.", isCorrect: false, feedback: "Incorreto. Mesmo em risco iminente de morte, a recusa de um paciente adulto, consciente e capaz deve ser respeitada, conforme a Resolução CFM nº 2.232/2019." },
+                            { text: "Pais de uma criança de 5 anos com meningite bacteriana que recusam antibioticoterapia por motivos religiosos.", isCorrect: true, feedback: "Correto. Esta é a situação em que a recusa NÃO deve ser aceita. A vida e a saúde de um menor incapaz de decidir por si prevalecem sobre as convicções dos pais. O médico tem o dever de tratar a criança, podendo acionar autoridades se necessário." }
+                        ]
+                    }
+                ]
+            },
+            {
+                blockTitle: "Bloco II: Objeção de Consciência do Médico",
+                questions: [
+                    {
+                        question: "Um médico plantonista de um hospital público é o único cirurgião disponível no período noturno. Chega um paciente com indicação de procedimento cirúrgico de emergência, que o médico se recusa a realizar por objeção de consciência, devido a um conflito filosófico com a natureza do procedimento. Qual é a análise correta da situação?",
+                        alternatives: [
+                            { text: "A objeção de consciência é um direito absoluto e o médico pode se recusar, devendo o hospital providenciar a transferência do paciente.", isCorrect: false, feedback: "Incorreto. A objeção de consciência não é um direito absoluto. A transferência de um paciente instável em situação de emergência poderia causar danos graves ou a morte, o que é inaceitável." },
+                            { text: "O médico pode se recusar, mas deve documentar suas razões em prontuário e comunicar ao diretor técnico no dia seguinte.", isCorrect: false, feedback: "Incorreto. A simples documentação não resolve a emergência do paciente. A recusa, neste caso, configuraria omissão de socorro, uma grave infração ética e legal." },
+                            { text: "A objeção de consciência não pode ser exercida nesta situação, pois há risco iminente de morte e ausência de outro médico que possa realizar o ato, sendo dever do profissional atender o paciente.", isCorrect: true, feedback: "Correto. A Resolução do CFM é clara: o direito à objeção de consciência cessa em situações de urgência e emergência, ou quando não há outro profissional disponível para realizar o ato, para evitar danos à saúde do paciente." },
+                            { text: "O médico deve acionar o Conselho Regional de Medicina (CRM) para obter um parecer antes de tomar qualquer atitude.", isCorrect: false, feedback: "Incorreto. A emergência médica exige uma ação imediata. Não há tempo para consultas a órgãos reguladores. O médico deve agir com base nos princípios éticos e legais já estabelecidos." }
+                        ]
+                    },
+                    {
+                        question: "Uma médica ginecologista se opõe à realização de procedimentos de esterilização cirúrgica (laqueadura) por convicções pessoais. Uma paciente, com indicação e preenchendo todos os requisitos legais, a procura para realizar o procedimento. Para que a objeção de consciência da médica seja eticamente válida, ela deve:",
+                        alternatives: [
+                            { text: "Tentar convencer a paciente de que a esterilização é moralmente errada, apresentando seus argumentos pessoais.", isCorrect: false, feedback: "Incorreto. Impor suas convicções pessoais à paciente é uma atitude paternalista e desrespeitosa com a autonomia dela. O papel do médico não é julgar, mas informar e cuidar." },
+                            { text: "Informar sua objeção e, obrigatoriamente, indicar outro colega qualificado e disponível que não tenha a mesma objeção, garantindo a continuidade do cuidado.", isCorrect: true, feedback: "Correto. O exercício da objeção de consciência vem acompanhado do dever de não desassistir o paciente. A médica deve informar sua recusa e garantir que a paciente seja encaminhada a outro profissional que possa realizar o procedimento." },
+                            { text: "Registrar a objeção em prontuário e dar o caso por encerrado, deixando a paciente buscar outro profissional por conta própria.", isCorrect: false, feedback: "Incorreto. Esta conduta caracteriza abandono de paciente. A responsabilidade do médico objetor inclui garantir o encaminhamento efetivo." },
+                            { text: "Aceitar realizar o procedimento, pois a vontade do paciente sempre prevalece sobre as convicções do médico em procedimentos eletivos.", isCorrect: false, feedback: "Incorreto. A objeção de consciência é um direito do médico justamente para situações como esta, onde um procedimento legal e tecnicamente indicado entra em conflito com suas convicções morais." }
+                        ]
+                    },
+                    {
+                        question: "A objeção de consciência é um direito do médico de se recusar a realizar um ato que fira suas convicções. No entanto, sua aplicação é nula quando a recusa se baseia em:",
+                        alternatives: [
+                            { text: "Convicções morais profundas, ainda que não religiosas.", isCorrect: false, feedback: "Incorreto. Convicções morais, religiosas, filosóficas ou éticas são fundamentos válidos para a objeção de consciência." },
+                            { text: "Princípios filosóficos ou éticos pessoais do profissional.", isCorrect: false, feedback: "Incorreto. Estes também são fundamentos legítimos para a objeção de consciência, conforme previsto nas resoluções éticas." },
+                            { text: "Fatores discriminatórios, como orientação sexual, raça, gênero ou classe social do paciente.", isCorrect: true, feedback: "Correto. A objeção de consciência não pode, em hipótese alguma, servir de pretexto para atos de discriminação. A medicina deve ser exercida sem preconceitos de qualquer natureza." },
+                            { text: "Conflito com um procedimento que, embora legal, é considerado fútil ou maléfico do ponto de vista técnico pelo médico.", isCorrect: false, feedback: "Incorreto. Uma recusa baseada em critérios técnicos (futilidade, malefício) não é uma objeção de consciência, mas sim uma decisão clínica baseada na boa prática médica (lex artis)." }
+                        ]
+                    },
+                    {
+                        question: "Um médico se depara com um paciente que, por motivos religiosos, recusa uma transfusão de sangue vital em uma cirurgia. O médico, por sua vez, tem forte convicção de que não pode realizar um ato cirúrgico sem ter todos os recursos disponíveis para salvar a vida do paciente, incluindo a transfusão. Ele alega objeção de consciência para não operar o paciente nessas condições. Esta situação é um exemplo de:",
+                        alternatives: [
+                            { text: "Abandono de paciente, pois o médico está se recusando a tratar.", isCorrect: false, feedback: "Incorreto. Não se configura abandono se o médico tomar as providências para garantir a continuidade do cuidado, como encaminhar para outro colega." },
+                            { text: "Desrespeito à autonomia do paciente, sendo uma conduta antiética.", isCorrect: false, feedback: "Incorreto. A conduta não é necessariamente antiética se for manejada corretamente. O médico também tem sua autonomia de consciência, e o conflito deve ser resolvido garantindo o cuidado ao paciente." },
+                            { text: "Um exercício válido de objeção de consciência, desde que ele peça substituição por um colega que aceite realizar o procedimento sob as condições do paciente, garantindo a continuidade do cuidado.", isCorrect: true, feedback: "Correto. O médico tem o direito de se recusar a participar de um ato que considera eticamente inaceitável para sua prática (operar com risco elevado e sem os recursos que julga essenciais). Contudo, esse direito está condicionado à garantia de que o paciente não ficará desassistido." },
+                            { text: "Uma infração ética, pois a objeção de consciência não se aplica a dilemas relacionados à recusa terapêutica do paciente.", isCorrect: false, feedback: "Incorreto. A objeção de consciência pode, sim, ser aplicada em dilemas complexos decorrentes da recusa terapêutica de um paciente, quando a condição imposta pelo paciente fere a consciência do profissional." }
+                        ]
+                    },
+                    {
+                        question: "Qual das seguintes afirmativas descreve INCORRETAMENTE os limites e condições da objeção de consciência?",
+                        alternatives: [
+                            { text: "A objeção de consciência não é absoluta e cede em situações de emergência sem outro médico disponível.", isCorrect: false, feedback: "Correto (a afirmativa está correta, portanto não é a resposta). Esta é uma descrição precisa de um dos principais limites da objeção de consciência." },
+                            { text: "A recusa do médico baseada em razões puramente técnicas ou legais (por exemplo, um procedimento proibido por lei) não se classifica como objeção de consciência.", isCorrect: false, feedback: "Correto (a afirmativa está correta, portanto não é a resposta). A objeção de consciência é de foro íntimo, moral ou filosófico. Recusas técnicas ou legais são atos baseados na lex artis e na legislação." },
+                            { text: "O médico objetor tem o dever de registrar sua decisão em prontuário e as providências tomadas para não desassistir o paciente.", isCorrect: false, feedback: "Correto (a afirmativa está correta, portanto não é a resposta). O registro e a garantia de continuidade do cuidado são deveres essenciais do médico objetor." },
+                            { text: "A objeção de consciência pode ser exercida sem a necessidade de garantir a continuidade do cuidado, bastando a comunicação formal da recusa ao paciente.", isCorrect: true, feedback: "Incorreto (a afirmativa está incorreta, portanto é a resposta). Esta descrição é a negação do princípio central da objeção de consciência ética. O dever de garantir a continuidade do cuidado é inseparável do direito de objetar." }
+                        ]
+                    }
+                ]
+            },
+            {
+                blockTitle: "Bloco III: Conflitos Éticos, Legais e Formalização",
+                questions: [
+                    {
+                        question: "O Art. 15 do Código Civil brasileiro estabelece que \"ninguém pode ser constrangido a submeter-se, com risco de vida, a tratamento médico ou a intervenção cirúrgica\". Em contrapartida, o Art. 146 do Código Penal isenta de crime o constrangimento ilegal praticado por médico em caso de \"iminente perigo de vida\". A interpretação conjunta e contextualizada desses artigos no âmbito da ética médica sugere que:",
+                        alternatives: [
+                            { text: "O Código Penal sempre se sobrepõe ao Código Civil, permitindo ao médico forçar qualquer tratamento em situações de risco.", isCorrect: false, feedback: "Incorreto. A interpretação não é de simples sobreposição. A bioética moderna equilibra essas normas, valorizando a autonomia do paciente capaz." },
+                            { text: "O direito à recusa (Código Civil) é absoluto, e o médico que intervém contra a vontade de um paciente consciente comete um crime, mesmo em emergências.", isCorrect: false, feedback: "Incorreto. Embora a recusa do paciente capaz seja um direito forte, a análise da situação é complexa. O médico que age para salvar uma vida em emergência tem amparo legal (excludente de ilicitude), mas a ética exige respeito à autonomia do paciente capaz." },
+                            { text: "Há uma aparente antinomia que é resolvida pela bioética: a intervenção médica contra a vontade só se justifica em emergências com paciente INCAPAZ de manifestar sua vontade; se o paciente for capaz, lúcido e se recusar, prevalece sua autonomia.", isCorrect: true, feedback: "Correto. Esta é a interpretação mais aceita. O Código Penal protege a ação do médico no socorro a um paciente que não pode decidir (ex: inconsciente), presumindo o consentimento. O Código Civil protege o direito do paciente que PODE e expressa sua decisão de não ser tratado." },
+                            { text: "As leis são contraditórias e, por isso, o médico deve sempre buscar uma decisão judicial antes de agir em casos de recusa.", isCorrect: false, feedback: "Incorreto. Não há tempo para decisões judiciais em emergências. As normas, embora pareçam contraditórias, são harmonizadas pela interpretação ética e doutrinária, fornecendo ao médico um caminho para agir." }
+                        ]
+                    },
+                    {
+                        question: "Para que a recusa terapêutica seja adequadamente registrada e tenha validade jurídica e ética, a formalização é essencial. Qual das opções abaixo representa o procedimento mais completo e seguro?",
+                        alternatives: [
+                            { text: "Anotação simples do médico no prontuário de que \"paciente recusou tratamento\".", isCorrect: false, feedback: "Incorreto. Uma anotação tão simples é insuficiente, pois não detalha o processo de consentimento informado: não prova que o paciente foi devidamente esclarecido sobre os riscos e que sua decisão foi livre e consciente." },
+                            { text: "Gravação de áudio ou vídeo do processo de consentimento informado, onde o médico explica os riscos e o paciente, de forma livre e esclarecida, manifesta sua recusa.", isCorrect: true, feedback: "Correto. A Resolução CFM nº 2.232/2019 menciona o registro por áudio ou vídeo como um meio válido. Este método é robusto por capturar a integralidade da comunicação, demonstrando o cumprimento do dever de informar e a lucidez do paciente, oferecendo alta segurança jurídica." },
+                            { text: "Obtenção da assinatura de duas testemunhas da equipe de enfermagem no prontuário.", isCorrect: false, feedback: "Incorreto. Embora testemunhas possam ajudar, este método não é tão completo quanto um termo de recusa detalhado ou uma gravação, que registram o conteúdo da informação fornecida." },
+                            { text: "Comunicação da recusa ao diretor técnico do hospital, sendo este ato suficiente para isentar o médico assistente de responsabilidade.", isCorrect: false, feedback: "Incorreto. Comunicar o diretor técnico é uma boa prática administrativa, mas não substitui a formalização da recusa diretamente com o paciente no prontuário, que é o documento legal principal da relação médico-paciente." }
+                        ]
+                    },
+                    {
+                        question: "A Resolução CFM nº 2.232/2019 equilibra diversos princípios constitucionais. A decisão de um paciente adulto e capaz de recusar um tratamento, mesmo que isso leve à sua morte, está fundamentada principalmente em qual combinação de princípios?",
+                        alternatives: [
+                            { text: "Direito à vida e princípio da beneficência.", isCorrect: false, feedback: "Incorreto. Embora o direito à vida seja fundamental, ele não implica um dever de viver a qualquer custo. A recusa terapêutica é justamente um contraponto ao paternalismo que pode surgir do princípio da beneficência." },
+                            { text: "Dignidade da pessoa humana, liberdade de consciência e autodeterminação.", isCorrect: true, feedback: "Correto. A dignidade da pessoa humana fundamenta o direito de ter suas vontades respeitadas; a liberdade de consciência protege seus valores e crenças; e a autodeterminação é o direito de tomar decisões sobre o próprio corpo. Juntos, eles formam a base do direito à recusa terapêutica." },
+                            { text: "Segurança jurídica e proteção da coletividade.", isCorrect: false, feedback: "Incorreto. A proteção da coletividade é um limite à recusa (como em doenças infecciosas), não o seu fundamento. A segurança jurídica é um objetivo da norma, mas não o princípio filosófico que embasa a decisão do paciente." },
+                            { text: "Liberdade de expressão e direito à saúde como dever do Estado.", isCorrect: false, feedback: "Incorreto. A liberdade de expressão é mais ampla, e o direito à saúde como dever do Estado se refere ao acesso, não à obrigatoriedade do tratamento. A recusa é um direito do paciente, não um dever do Estado de forçá-lo." }
+                        ]
+                    },
+                     {
+                        question: "Um médico, após exercer sua objeção de consciência para um procedimento eletivo, encaminha o paciente a outro colega. Além de registrar o fato no prontuário do paciente, em quais circunstâncias ele deve fazer uma comunicação adicional?",
+                        alternatives: [
+                            { text: "Em todas as situações, ele deve notificar a polícia para se isentar de responsabilidade futura.", isCorrect: false, feedback: "Incorreto. Não há motivo para notificar a polícia em um exercício regular da objeção de consciência. Seria uma medida desproporcional e inadequada." },
+                            { text: "Apenas se o paciente se recusar a procurar o outro profissional indicado.", isCorrect: false, feedback: "Incorreto. A responsabilidade do médico é garantir o encaminhamento. Se o paciente se recusar, o fato deve ser registrado, mas a comunicação adicional ao diretor ou CRM pode ser necessária para documentar a situação institucionalmente." },
+                            { text: "Quando pertinente, como em casos de conflito institucional ou para garantir o registro do fluxo de pacientes, ele deve comunicar o diretor técnico e/ou o CRM.", isCorrect: true, feedback: "Correto. O documento menciona explicitamente a comunicação ao diretor técnico ou CRM 'quando pertinente'. Isso é importante para a gestão do hospital, para a mediação de conflitos e para a documentação formal de que a instituição garantiu a continuidade do cuidado." },
+                            { text: "Não há necessidade de nenhuma outra comunicação, pois o sigilo médico-paciente impede a discussão do caso com a diretoria.", isCorrect: false, feedback: "Incorreto. A comunicação com o diretor técnico para fins administrativos e de garantia da assistência não constitui quebra de sigilo, pois ele faz parte da gestão do cuidado dentro da instituição." }
+                        ]
+                    },
+                     {
+                        question: "Analisando o balanço final apresentado no documento sobre recusa terapêutica e objeção de consciência, é correto afirmar que:",
+                        alternatives: [
+                            { text: "Uma recusa terapêutica, mesmo que exercida nos termos da resolução, sempre configurará omissão de socorro por parte do médico que a aceita.", isCorrect: false, feedback: "Incorreto. O documento afirma o oposto: a recusa terapêutica, quando exercida nos termos da resolução, não configura infração ética nem omissão de socorro." },
+                            { text: "A objeção de consciência do médico prevalece sobre a autonomia do paciente em todas as circunstâncias, sendo um direito irrestrito.", isCorrect: false, feedback: "Incorreto. A objeção de consciência é um direito limitado, que não pode ser exercido em emergências ou sem garantir a continuidade do cuidado, portanto, não prevalece irrestritamente sobre o acesso do paciente ao tratamento." },
+                            { text: "O equilíbrio ético ideal ocorre quando a autonomia do paciente é respeitada, a responsabilidade do médico em informar e cuidar é cumprida, e a proteção da coletividade é assegurada.", isCorrect: true, feedback: "Correto. Esta afirmativa sintetiza perfeitamente a conclusão do tema, mostrando que a resolução dos dilemas bioéticos passa pela ponderação e equilíbrio entre esses três pilares fundamentais." },
+                            { text: "A recusa terapêutica adequadamente exercida não constitui infração ética, mas a objeção de consciência, por ser um ato de recusa do médico, é sempre passível de processo ético.", isCorrect: false, feedback: "Incorreto. A objeção de consciência, quando exercida dentro das regras éticas (sem discriminação, garantindo a continuidade do cuidado, etc.), é um direito do médico e não é, por si só, passível de processo." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        quizData.forEach((block, blockIndex) => {
+            // Create block container
+            const blockDiv = document.createElement('div');
+            blockDiv.innerHTML = `<h2 class="text-2xl font-bold border-b-2 border-teal-500 pb-2 mb-6">${block.blockTitle}</h2>`;
+            const questionsContainer = document.createElement('div');
+            questionsContainer.className = 'space-y-8';
+            blockDiv.appendChild(questionsContainer);
+            
+            block.questions.forEach((q, questionIndex) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white p-6 rounded-lg shadow-lg';
+
+                const questionText = document.createElement('p');
+                questionText.className = 'text-lg font-medium mb-4';
+                questionText.innerHTML = `<span class="font-bold">Questão ${questionIndex + 1}:</span> ${q.question}`;
+                questionCard.appendChild(questionText);
+
+                const alternativesDiv = document.createElement('div');
+                alternativesDiv.className = 'space-y-3';
+                alternativesDiv.id = `q-${blockIndex}-${questionIndex}`;
+                questionCard.appendChild(alternativesDiv);
+
+                q.alternatives.forEach((alt, altIndex) => {
+                    const button = document.createElement('button');
+                    button.className = 'alternative-btn block w-full text-left p-4 bg-gray-50 border-2 border-gray-200 rounded-md hover:bg-teal-100 hover:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-500';
+                    button.textContent = alt.text;
+                    button.onclick = () => showFeedback(blockIndex, questionIndex, altIndex);
+                    alternativesDiv.appendChild(button);
+                });
+                
+                const feedbackContainer = document.createElement('div');
+                feedbackContainer.id = `feedback-${blockIndex}-${questionIndex}`;
+                feedbackContainer.className = 'mt-6 space-y-3';
+                questionCard.appendChild(feedbackContainer);
+                
+                questionsContainer.appendChild(questionCard);
+            });
+            
+            quizContainer.appendChild(blockDiv);
+        });
+
+        function showFeedback(blockIndex, questionIndex, selectedAltIndex) {
+            const questionData = quizData[blockIndex].questions[questionIndex];
+            const alternativesContainer = document.getElementById(`q-${blockIndex}-${questionIndex}`);
+            const feedbackContainer = document.getElementById(`feedback-${blockIndex}-${questionIndex}`);
+            
+            // Disable buttons after selection
+            const buttons = alternativesContainer.getElementsByTagName('button');
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-teal-100', 'hover:border-teal-400');
+            }
+
+            feedbackContainer.innerHTML = ''; // Clear previous feedback if any
+
+            questionData.alternatives.forEach((alt, altIndex) => {
+                const btn = buttons[altIndex];
+
+                // Style the selected buttons
+                if (alt.isCorrect) {
+                    btn.classList.add('btn-correct');
+                } else if (altIndex === selectedAltIndex) {
+                    btn.classList.add('btn-incorrect');
+                }
+
+                // Create and display feedback for each alternative
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = `feedback ${alt.isCorrect ? 'feedback-correct' : 'feedback-incorrect'}`;
+                feedbackDiv.innerHTML = `<p class="font-semibold">${alt.text.substring(0,30)}...</p><p>${alt.feedback}</p>`;
+                feedbackContainer.appendChild(feedbackDiv);
+                // Use a small timeout to allow the DOM to update before triggering the transition
+                setTimeout(() => {
+                    feedbackDiv.style.display = 'block';
+                }, 10);
+            });
+        }
+    </script>
+
+</body>
+</html>
